@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Predictor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 38px;
+            color: #1d2671;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #333;
+        }
+
+        input, select {
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #1d2671;
+            box-shadow: 0 0 0 3px rgba(29,38,113,0.15);
+        }
+
+        .button-box {
+            grid-column: span 2;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+            text-align: center;
+            border: 2px solid #1d2671;
+        }
+
+        .result h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #c33764;
+            margin-top: 10px;
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 20px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .button-box {
+                grid-column: span 1;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🏠 House Price Predictor</h1>
+        <p>Enter house details and get an estimated price using Machine Learning</p>
+    </div>
+
+    <form action="/predict" method="post">
+
+        <div class="field">
+            <label>Area</label>
+            <input type="number" name="area" value="{{ form.area if form else '' }}" required>
+        </div>
+
+        <div class="field">
+            <label>Bedrooms</label>
+            <input type="number" name="bedrooms" value="{{ form.bedrooms if form else '' }}" required>
+        </div>
+
+        <div class="field">
+            <label>Bathrooms</label>
+            <input type="number" name="bathrooms" value="{{ form.bathrooms if form else '' }}" required>
+        </div>
+
+        <div class="field">
+            <label>Stories</label>
+            <input type="number" name="stories" value="{{ form.stories if form else '' }}" required>
+        </div>
+
+        <div class="field">
+            <label>Main Road</label>
+            <select name="mainroad_yes">
+                <option value="1" {% if form and form.mainroad_yes == 1 %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form and form.mainroad_yes == 0 %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Guest Room</label>
+            <select name="guestroom_yes">
+                <option value="1" {% if form and form.guestroom_yes == 1 %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form and form.guestroom_yes == 0 %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Basement</label>
+            <select name="basement_yes">
+                <option value="1" {% if form and form.basement_yes == 1 %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form and form.basement_yes == 0 %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Hot Water Heating</label>
+            <select name="hotwaterheating_yes">
+                <option value="1" {% if form and form.hotwaterheating_yes == 1 %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form and form.hotwaterheating_yes == 0 %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Air Conditioning</label>
+            <select name="airconditioning_yes">
+                <option value="1" {% if form and form.airconditioning_yes == 1 %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form and form.airconditioning_yes == 0 %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Parking</label>
+            <input type="number" name="parking" value="{{ form.parking if form else '' }}" required>
+        </div>
+
+        <div class="field">
+            <label>Preferred Area</label>
+            <select name="prefarea_yes">
+                <option value="1" {% if form and form.prefarea_yes == 1 %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form and form.prefarea_yes == 0 %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Furnishing Status</label>
+            <select name="furnishingstatus">
+                <option value="furnished" {% if form and form.furnishingstatus == 'furnished' %}selected{% endif %}>Furnished</option>
+                <option value="semi-furnished" {% if form and form.furnishingstatus == 'semi-furnished' %}selected{% endif %}>Semi-Furnished</option>
+                <option value="unfurnished" {% if form and form.furnishingstatus == 'unfurnished' %}selected{% endif %}>Unfurnished</option>
+            </select>
+        </div>
+
+        <div class="button-box">
+            <button type="submit">Predict House Price</button>
+        </div>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Estimated House Price</h2>
+        <div class="price">₹ {{ "{:,.2f}".format(prediction) }}</div>
+    </div>
+    {% endif %}
+
+    <div class="note">
+        Model based on Random Forest Regression
+    </div>
+</div>
+
+</body>
+</html>
